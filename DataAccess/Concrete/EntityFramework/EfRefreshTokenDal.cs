@@ -11,7 +11,7 @@ namespace DataAccess.Concrete.EntityFramework
         {
             using (var context = new LibraryContext())
             {
-                return context.RefreshTokens.FirstOrDefault(r => r.Token == token && !r.IsRevoked);
+                return context.RefreshTokens.FirstOrDefault(r => r.Token == token && !r.ReplacedByToken);
             }
         }
 
@@ -22,7 +22,7 @@ namespace DataAccess.Concrete.EntityFramework
                 var token = context.RefreshTokens.Find(tokenId);
                 if (token != null)
                 {
-                    token.IsRevoked = true;
+                    token.ReplacedByToken = true;
                     context.SaveChanges();
                 }
             }
@@ -33,12 +33,12 @@ namespace DataAccess.Concrete.EntityFramework
             using (var context = new LibraryContext())
             {
                 var userTokens = context.RefreshTokens
-                    .Where(r => r.UserId == userId && !r.IsRevoked)
+                    .Where(r => r.UserId == userId && !r.ReplacedByToken)
                     .ToList();
 
                 foreach (var token in userTokens)
                 {
-                    token.IsRevoked = true;
+                    token.ReplacedByToken = true;
                 }
                 context.SaveChanges();
             }

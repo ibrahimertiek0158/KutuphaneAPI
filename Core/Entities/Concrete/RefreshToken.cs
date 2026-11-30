@@ -9,9 +9,9 @@ namespace Core.Entities.Concrete
         public int Id { get; set; }
         public int UserId { get; set; }
         public string Token { get; set; }
-        public DateTime ExpiryDate { get; set; }
-        public bool IsRevoked { get; set; }
-        public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+        public DateTime ExpireDate { get; set; }
+        public DateTime CreateDate { get; set; } = DateTime.UtcNow;
+        public bool ReplacedByToken { get; set; }
 
     }
 }

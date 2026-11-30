@@ -32,8 +32,11 @@ namespace Core.Extensions
 
         private Task HandleExceptionAsync(HttpContext httpContext, Exception e)
         {
+
             httpContext.Response.ContentType = "application/json";
             httpContext.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+
+            
 
             string message = "Internal Server Error";
             IEnumerable<ValidationFailure> errors;
@@ -57,6 +60,8 @@ namespace Core.Extensions
                 StatusCode = httpContext.Response.StatusCode,
                 Message = message
             }.ToString());
+
+            
         }
     }
 }

@@ -43,9 +43,13 @@ namespace Business.Concrete
                 Email = userForRegister.Email,
                 FirstName = userForRegister.FirstName,
                 LastName = userForRegister.LastName,
-                Password = password,
+                Password= userForRegister.Password,
+                PasswordHash = passwordHash,
+                PasswordSalt = passwordSalt,
                 PhoneNumber = userForRegister.PhoneNumber,
                 BirthDate= userForRegister.BirthDate,
+                GenderId = userForRegister.GenderId,
+                EducationLevelId = userForRegister.EducationLevelId,
                 Status = true
             };
 
@@ -87,15 +91,15 @@ namespace Business.Concrete
 
         public IDataResult<TokenResponse> CreateTokenResponse(User user)
         {
-            var operationClaims = _userService.GetClaims(user);
-            var accessToken = _tokenHelper.CreateToken(user, operationClaims);
+            var operationClaim = _userService.GetClaims(user);
+            var accessToken = _tokenHelper.CreateToken(user, operationClaim);
             var refreshToken = _tokenHelper.CreateRefreshToken();
 
             var refreshTokenEntity = new RefreshToken
             {
                 UserId = user.Id,
                 Token = refreshToken.Token,
-                ExpiryDate = refreshToken.ExpiryDate
+                ExpireDate = refreshToken.ExpireDate
             };
             _refreshTokenDal.Add(refreshTokenEntity);
             

@@ -30,11 +30,11 @@ namespace Business.Concrete
             {
                 return new ErrorResult("Refresh token bulunamadı.");
             }
-            if (refreshToken.IsRevoked)
+            if (refreshToken.ReplacedByToken)
             {
                 return new ErrorResult("Refresh token geçersiz.");
             }
-            if (refreshToken.ExpiryDate < DateTime.UtcNow)
+            if (refreshToken.ExpireDate < DateTime.UtcNow)
             {
                 return new ErrorResult("Refresh token süresi dolmuş.");
             }

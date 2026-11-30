@@ -13,7 +13,7 @@ namespace Core.Utilities.Security.JWT
     public class RefreshTokenDto
     {
         public string Token { get; set; }
-        public DateTime ExpiryDate { get; set; }
+        public DateTime ExpireDate { get; set; }
     }
 
     public class TokenResponse

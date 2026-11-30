@@ -16,10 +16,10 @@ namespace DataAccess.Concrete.EntityFramework
         }
 
         public DbSet<User> Users { get; set; }
-        public DbSet<UserOperationClaim> UserOperationClaims { get; set; }
-        public DbSet<OperationClaim> OperationClaims { get; set; }
+        public DbSet<UserOperationClaim> UserOperationClaim { get; set; }
+        public DbSet<OperationClaim> OperationClaim { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
-        public DbSet<UserRoles> UserRoles { get; set; }
+
 
     }
 }
