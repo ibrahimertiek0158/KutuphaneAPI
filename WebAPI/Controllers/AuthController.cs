@@ -47,7 +47,7 @@ namespace WebAPI.Controllers
             var result = _authService.CreateTokenResponse(registerResult.Data);
             if (result.Success)
             {
-                return new OkObjectResult(result.Data);
+                return new OkObjectResult(result);
 
             }
             return new BadRequestObjectResult(result.Message);
