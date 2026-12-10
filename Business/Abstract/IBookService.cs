@@ -1,4 +1,6 @@
-﻿using Core.Utilities.Results;
+﻿using Core.Entities.Concrete;
+using Core.Utilities.Results;
+using Entities.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,7 +16,11 @@ namespace Business.Abstract
         IResult Add(Book book);
         IResult Update(Book book);
         IResult Delete(Book book);
-        IResult Update(Book book);
+
+        IDataResult<Book> GetByStockQuantity(int stockQuantity);
+        IDataResult<Book> GetByPageCount(int pageCount);
+        IDataResult<Book> GetByAvaliableQuantity(int availableQuantity);
+
 
 
 

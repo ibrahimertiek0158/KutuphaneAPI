@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Core.Utilities.Interceptors
 {
-    public abstract class MethodInterceptions : MethodInterceptionBaseAttribute
+    public abstract class MethodInterception : MethodInterceptionBaseAttribute
     {
         protected virtual void OnBefore(IInvocation invocation) { }
         protected virtual void OnAfter(IInvocation invocation) { }

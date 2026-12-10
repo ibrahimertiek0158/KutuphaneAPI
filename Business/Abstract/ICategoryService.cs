@@ -11,7 +11,7 @@ namespace Business.Abstract
         IDataResult<List<Category>> GetAll();
         IDataResult<Category> GetById(int bookCategoryId);
         IDataResult<List<Category>> Add(Category category);
-        IDataResult<List<Category>> Update();
-        IDataResult<List<Category>> Delete();
+        IDataResult<List<Category>> Update(Category category);
+        IDataResult<List<Category>> Delete(Category category);
     }
 }
