@@ -15,7 +15,7 @@ namespace Business.Abstract
         IDataResult<Book> GetById(int bookId);
         IResult Add(Book book);
         IResult Update(Book book);
-        IResult Delete(Book book);
+        //IResult Delete(Book book);
 
         IDataResult<Book> GetByStockQuantity(int stockQuantity);
         IDataResult<Book> GetByPageCount(int pageCount);

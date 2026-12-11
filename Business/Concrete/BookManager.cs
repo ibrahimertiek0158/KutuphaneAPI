@@ -4,7 +4,9 @@ using Core.Aspects.Autofac.Caching;
 using Core.Entities.Concrete;
 using Core.Utilities.Business;
 using Core.Utilities.Results;
+using DataAccess.Abstract;
 using Entities.DTOs;
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using System.Net.Http.Headers;
@@ -38,8 +40,28 @@ namespace Business.Concrete
 
             return new SuccessResult(Messages.BookAdded);
         }
+        public IResult Update(Book book)
+        {
+            _bookDal.Update(book);
+            return new SuccessResult(Messages.BookUpdated);
+        }
 
-        private IResult CheckIfBookCountOfCategoryCorrect(int categoryId)
+        //public IResult Delete(Book book)
+        //{
+        //    _bookDal.Delete(book);
+        //    return new SuccessResult(Messages.BookDeleted);
+        //}
+        public IResult CheckIfCategoryExists(int categoryId)
+        {
+            var category = _categoryService.GetById(categoryId);
+            if (category == null)
+            {
+                return new ErrorResult("Kategori bulunamadı.");
+            }
+            return new SuccessResult();
+        }
+
+        public IResult CheckIfBookCountOfCategoryCorrect(int categoryId)
         {
             var bookCount = _bookDal.GetAll(b => b.CategoryId == categoryId).Count;
             if (bookCount >= 10)
@@ -49,7 +71,7 @@ namespace Business.Concrete
             return new SuccessResult();
         }
 
-        public IResult[] CheckIfBookNameExists(object bookName)
+        public IResult CheckIfBookNameExists(object bookName)
         {
             var result = _bookDal.GetAll(b => b.BookName == bookName).Any();
             if (result)
@@ -79,15 +101,16 @@ namespace Business.Concrete
 
         }
 
-        public IDataResult<BookDetailDto> GetBookDetails()
+        public IDataResult<List<BookDetailDto>> GetBookDetails()
         {
-            return new SuccessDataResult<BookDetailDto>(_bookDal.GetBookDetails());
+            return new SuccessDataResult<List<BookDetailDto>>(_bookDal.GetBookDetails());
         }
 
         public IDataResult<Book> GetByStockQuantity(int stockQuantity)
         {
             return new SuccessDataResult<Book>(_bookDal.Get(b => b.StockQuantity == stockQuantity));
         }
+
         public IDataResult<Book> GetByPageCount(int pageCount)
         {
             return new SuccessDataResult<Book>(_bookDal.Get(b => b.PageCount == pageCount));
@@ -95,14 +118,14 @@ namespace Business.Concrete
 
         public IDataResult<Book> GetByAvaliableQuantity(int availableQuantity)
         {
-            return new SuccessDataResult<Book>(_bookDal.Get(b => b.AvaliableQuantity == availableQuantity));
+            return new SuccessDataResult<Book>(_bookDal.Get(b => b.AvailableQuantity == availableQuantity));
         }
 
-        public IDataResult<List<BookDetailDto>> GetProductDetails()
+        IDataResult<List<BookDetailDto>> IBookService.GetBookDetails()
         {
-           
-            return new SuccessDataResult<List<BookDetailDto>>(_bookDal.GetBookDetails());
+            throw new NotImplementedException();
         }
 
+        
     }
 }
