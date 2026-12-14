@@ -23,11 +23,13 @@ namespace Business.Concrete
             return new SuccessDataResult<List<Category>>(new List<Category> { category });
         }
 
+
         
 
         public IDataResult<List<Category>> Delete(Category category)
         {
-            throw new NotImplementedException();
+            _categoryDal.Delete(category);
+            return new SuccessDataResult<List<Category>>(new List<Category> { category });
         }
 
         public IDataResult<List<Category>> GetAll()
@@ -44,7 +46,10 @@ namespace Business.Concrete
 
         public IDataResult<List<Category>> Update(Category category)
         {
-            throw new NotImplementedException();
+            _categoryDal.Update(category);
+            return new SuccessDataResult<List<Category>>(new List<Category> { category });
         }
+
+
     }
 }

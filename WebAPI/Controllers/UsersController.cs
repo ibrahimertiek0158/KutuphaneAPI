@@ -37,7 +37,7 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
-        [HttpGet("getclaimsbyuserıd")]
+        [HttpGet("getclaimsbyuserid")]
         public IActionResult GetClaimsByUserId(int userId)
         {
             var result = _userService.GetClaimsByUserId(userId);

@@ -7,7 +7,7 @@ namespace Core.Entities.Concrete
     public class Book:IEntity
     {
         public int BookId { get; set; }
-        public int ISBN { get; set; }
+        public string ISBN { get; set; }
         public string BookName { get; set; }
         public string Author { get; set; }
         public int CategoryId { get; set; }

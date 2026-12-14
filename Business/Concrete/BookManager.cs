@@ -101,10 +101,7 @@ namespace Business.Concrete
 
         }
 
-        public IDataResult<List<BookDetailDto>> GetBookDetails()
-        {
-            return new SuccessDataResult<List<BookDetailDto>>(_bookDal.GetBookDetails());
-        }
+        
 
         public IDataResult<Book> GetByStockQuantity(int stockQuantity)
         {
@@ -121,10 +118,7 @@ namespace Business.Concrete
             return new SuccessDataResult<Book>(_bookDal.Get(b => b.AvailableQuantity == availableQuantity));
         }
 
-        IDataResult<List<BookDetailDto>> IBookService.GetBookDetails()
-        {
-            throw new NotImplementedException();
-        }
+        
 
         
     }

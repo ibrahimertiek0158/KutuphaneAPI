@@ -57,10 +57,13 @@ namespace Business.Concrete
             return new SuccessDataResult<List<OperationClaim>>(_userDal.GetClaims(user));
         }
 
+        [SecuredOperation("admin")]
         public IDataResult<List<OperationClaim>> GetAllClaims()
         {
             return new SuccessDataResult<List<OperationClaim>>(_operationClaimDal.GetAll());
         }
+
+        [SecuredOperation("admin")]
 
         public IResult AddUserClaim(UserOperationClaim userOperationClaim)
         {
@@ -68,6 +71,7 @@ namespace Business.Concrete
             return new SuccessResult("Rol başarıyla atandı.");
         }
 
+        [SecuredOperation("admin")]
         public IResult DeleteUserClaim(UserOperationClaim userOperationClaim)
         {
             _userOperationClaimDal.Delete(userOperationClaim);

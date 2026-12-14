@@ -11,15 +11,14 @@ namespace WebAPI.Controllers
 
         IBookService _bookService;
 
-        public BooksController(IBookService _bookService)
+        public BooksController(IBookService bookService)
         {
-            this._bookService = _bookService;
+            _bookService = bookService;
         }
 
         [HttpGet("getall")]
         public IActionResult GetAll()
         {
-            Thread.Sleep(1000);
 
             var result = _bookService.GetAll();
             if (result.Success)
@@ -52,17 +51,6 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
-        [HttpGet("getbybookdetails")]
-
-        public IActionResult GetBookDetails(int categoryId)
-        {
-            var result = _bookService.GetBookDetails(categoryId);
-            if (result.Success)
-            {
-                return Ok(result);
-            }
-            return BadRequest(result);
-        }
 
         [HttpPost("add")]
         

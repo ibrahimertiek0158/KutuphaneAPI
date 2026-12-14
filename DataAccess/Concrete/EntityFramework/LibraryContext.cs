@@ -19,7 +19,8 @@ namespace DataAccess.Concrete.EntityFramework
         public DbSet<UserOperationClaim> UserOperationClaim { get; set; }
         public DbSet<OperationClaim> OperationClaim { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
-        public DbSet<Book> Book { get; set; }
+        public DbSet<Book> Books { get; set; }
+        public DbSet<Category> Category { get; set; }
 
 
     }

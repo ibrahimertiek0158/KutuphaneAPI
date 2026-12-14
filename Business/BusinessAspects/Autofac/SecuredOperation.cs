@@ -11,7 +11,7 @@ using System.Text;
 
 namespace Business.BusinessAspects.Autofac
 {
-    public class SecuredOperation : MethodInterceptions
+    public class SecuredOperation : MethodInterception
     {
         private string[] _roles;
 
