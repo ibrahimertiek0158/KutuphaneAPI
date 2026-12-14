@@ -39,6 +39,9 @@ namespace Business.DependencyResolvers.Autofac
                     Selector = new AspectInterceptorSelector()
                 }).SingleInstance();
 
+            builder.RegisterType<EfBookDal>().As<IBookDal>();
+            builder.RegisterType<EfCategoryDal>().As<ICategoryDal>();
+
 
 
 

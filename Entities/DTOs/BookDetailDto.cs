@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Core.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Entities.DTOs
 {
-    public class BookDetailDto
+    public class BookDetailDto : IDto
     {
         public int BookId { get; set; }
         public int ISBN { get; set; }
