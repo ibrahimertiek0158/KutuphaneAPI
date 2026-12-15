@@ -21,9 +21,13 @@ namespace Business.Abstract
         IResult Update(User user);
         IResult Delete(UserDeleteDto userDeleteDto);
 
+
         User GetByMail(string email);
-        IDataResult<User> GetByEmail(string email);
+        IDataResult<User> GetByEmail(string email);       
         IDataResult<List<User>> GetByName(string name);
+        IDataResult<UserForUpdateDto> GetUserForUpdate(UserSearchDto userSearchDto);
+        IResult UpdateUser(UserForUpdateDto userForUpdateDto);
+        
 
     }
 }

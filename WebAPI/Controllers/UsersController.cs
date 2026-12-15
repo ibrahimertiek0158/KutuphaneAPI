@@ -71,6 +71,17 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
+        [HttpGet("getuser")]
+        public IActionResult GetUser(UserSearchDto userSearchDto)
+        {
+            var result = _userService.GetUserForUpdate(userSearchDto);
+            if (result.Success)
+            {
+                return Ok(result);
+            }
+            return BadRequest(result);
+        }
+
         [HttpGet("getclaimsbyuserid")]
         public IActionResult GetClaimsByUserId(int userId)
         {
@@ -126,6 +137,18 @@ namespace WebAPI.Controllers
             }
             return BadRequest(result);
         }
+
+        [HttpPost("updateuser")]
+        public IActionResult UpdateUser(UserForUpdateDto userForUpdateDto)
+        {
+            var result = _userService.UpdateUser(userForUpdateDto);
+            if (result.Success)
+            {
+                return Ok(result);
+            }
+            return BadRequest(result);
+        }
+
 
         [HttpGet("getbyemail")]
         public IActionResult GetByEmail(string email)

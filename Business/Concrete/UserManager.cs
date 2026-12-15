@@ -18,7 +18,7 @@ namespace Business.Concrete
         IOperationClaimDal _operationClaimDal;
         IUserOperationClaimDal _userOperationClaimDal;
 
-        public UserManager(IUserDal userDal, IOperationClaimDal operationClaimDal,IUserOperationClaimDal userOperationClaimDal)
+        public UserManager(IUserDal userDal, IOperationClaimDal operationClaimDal, IUserOperationClaimDal userOperationClaimDal)
         {
             _userDal = userDal;
             _operationClaimDal = operationClaimDal;
@@ -102,7 +102,7 @@ namespace Business.Concrete
         public IResult AddUser(UserAddDto userAddDto)
         {
             var existingUser = _userDal.Get(u => u.Email == userAddDto.Email);
-            if(existingUser != null)
+            if (existingUser != null)
             {
                 return new ErrorResult("Bu e-posta adresi zaten sistemde kayıtlı.");
             }
@@ -127,7 +127,7 @@ namespace Business.Concrete
             _userDal.Add(user);
             return new SuccessResult("Kullanıcı başarıyla eklendi.");
         }
-        
+
 
         public IResult Update(User user)
         {
@@ -151,9 +151,9 @@ namespace Business.Concrete
             u.FirstName.ToLower() == userDeleteDto.FirstName.ToLower() &&
             u.LastName.ToLower() == userDeleteDto.LastName.ToLower() &&
             u.Email.ToLower() == userDeleteDto.Email.ToLower());
-            
-            
-            if(userToDelete == null)
+
+
+            if (userToDelete == null)
             {
                 return new ErrorResult("Girilen ad, soyad ve e-posta bilgileriyle eşleşen kullanıcı bulanamadı.");
             }
@@ -174,7 +174,7 @@ namespace Business.Concrete
         public IDataResult<List<User>> GetByName(string name)
         {
             var user = _userDal.GetAll(u => u.FirstName.Contains(name) || u.LastName.Contains(name));
-            if(user == null)
+            if (user == null)
             {
                 return new ErrorDataResult<List<User>>("Kullanıcı bulunamadı.");
             }
@@ -185,6 +185,62 @@ namespace Business.Concrete
         {
             throw new NotImplementedException();
         }
+
+        public IDataResult<UserForUpdateDto> GetUserForUpdate(UserSearchDto userSearchDto)
+        {
+            var user = _userDal.Get(u =>
+        u.FirstName.ToLower() == userSearchDto.FirstName.Trim().ToLower() &&
+        u.LastName.ToLower() == userSearchDto.LastName.Trim().ToLower() &&
+        u.Email.ToLower() == userSearchDto.Email.Trim().ToLower());
+
+            if (user == null)
+            {
+                return new ErrorDataResult<UserForUpdateDto>("Girilen bilgilerle eşleşen kullanıcı bulunamadı.");
+            }
+
+            var userDto = new UserForUpdateDto
+            {
+                Id = user.Id,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Email = user.Email,
+                PhoneNumber = user.PhoneNumber,
+                BirthDate = user.BirthDate,
+                GenderId = user.GenderId,
+                EducationLevelId = user.EducationLevelId,
+                Status = user.Status
+            };
+
+            return new SuccessDataResult<UserForUpdateDto>(userDto);
+        }
+
+        public IResult UpdateUser(UserForUpdateDto userForUpdateDto)
+        {
+            var existingUser = _userDal.Get(u => u.Id == userForUpdateDto.Id);
+            if (existingUser == null)
+            {
+                return new ErrorResult("Güncellenecek kullanıcı bulunamadı.");
+            }
+
+            var emailCheck = _userDal.Get(u => u.Email == userForUpdateDto.Email && u.Id != userForUpdateDto.Id);
+            if (emailCheck != null)
+            {
+                return new ErrorResult("Bu e-posta adresi başka bir kullanıcı tarafından kullanılıyor.");
+            }
+
+            existingUser.FirstName = userForUpdateDto.FirstName;
+            existingUser.LastName = userForUpdateDto.LastName;
+            existingUser.Email = userForUpdateDto.Email;
+            existingUser.PhoneNumber = userForUpdateDto.PhoneNumber;
+            existingUser.BirthDate = userForUpdateDto.BirthDate;
+            existingUser.GenderId = userForUpdateDto.GenderId;
+            existingUser.EducationLevelId = userForUpdateDto.EducationLevelId;
+            existingUser.Status = userForUpdateDto.Status;
+
+            _userDal.Update(existingUser);
+            return new SuccessResult("Kullanıcı bilgileri başarıyla güncellendi.");
+        }
+        
     }
 
 }
