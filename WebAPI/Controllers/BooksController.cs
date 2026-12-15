@@ -76,16 +76,15 @@ namespace WebAPI.Controllers
 
         }
 
-        //[HttpPost("delete")]
-        //public IActionResult Delete(Book book)
-        //{
-        //    var result = _bookService.Delete(book);
-        //    if (result.Success)
-        //    {
-        //        return Ok(result);
-        //    }
-        //    return BadRequest(result);
-        //}
-        //*********Bu Method şu anlık kapalı. Yanlış bir işlem yapmamak için kapattım. İlerleyen zamanlarda açılacak.*********
+        [HttpPost("delete")]
+        public IActionResult Delete(Book book)
+        {
+            var result = _bookService.Delete(book);
+            if (result.Success)
+            {
+                return Ok(result);
+            }
+            return BadRequest(result);
+        }
     }
 }

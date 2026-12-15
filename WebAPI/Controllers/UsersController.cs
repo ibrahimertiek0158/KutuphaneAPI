@@ -15,6 +15,40 @@ namespace WebAPI.Controllers
         {
             _userService = userService;
         }
+
+        [HttpPost("add")]
+        public IActionResult Add(UserAddDto userAddDto)
+        {
+            var result = _userService.AddUser(userAddDto);
+            if (result.Success)
+            {
+                return Ok(result);
+            }
+            return BadRequest(result);
+        }
+
+        [HttpPost("update")]
+        public IActionResult Update(User user)
+        {
+            var result = _userService.Update(user);
+            if (result.Success)
+            {
+                return Ok(result);
+            }
+            return BadRequest(result);
+        }
+
+        [HttpPost("delete")]
+        public IActionResult Delete(UserDeleteDto userDeleteDto)
+        {
+            var result = _userService.Delete(userDeleteDto);
+            if (result.Success)
+            {
+                return Ok(result);
+            }
+            return BadRequest(result);
+        }
+
         [HttpGet("getall")]
         public IActionResult GetAll()
         {
@@ -93,25 +127,25 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
-        //[HttpGet("getbyemail")]
-        //public IActionResult GetByEmail(string email)
-        //{
-        //    var result = _userService.GetByEmail(email); //**Bu Method Önemli Eklenecek**
-        //    if (result.Success)
-        //    {
-        //        return Ok(result);
-        //    }
-        //    return BadRequest(result);
-        //}
-        //[HttpGet("getbyname")]
-        //public IActionResult GetByName(string name)
-        //{
-        //    var result = _userService.GetByName(name); //**Bu Method Önemli Eklenecek**
-        //    if (result.Success)
-        //    {
-        //        return Ok(result);
-        //    }
-        //    return BadRequest(result);
-        //}
+        [HttpGet("getbyemail")]
+        public IActionResult GetByEmail(string email)
+        {
+            var result = _userService.GetByEmail(email); //**Bu Method Önemli Eklenecek**
+            if (result.Success)
+            {
+                return Ok(result);
+            }
+            return BadRequest(result);
+        }
+        [HttpGet("getbyname")]
+        public IActionResult GetByName(string name)
+        {
+            var result = _userService.GetByName(name); //**Bu Method Önemli Eklenecek**
+            if (result.Success)
+            {
+                return Ok(result);
+            }
+            return BadRequest(result);
+        }
     }
 }

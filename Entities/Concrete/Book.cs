@@ -16,7 +16,7 @@ namespace Core.Entities.Concrete
         public int LanguageId { get; set; }
         public int StockQuantity { get; set; }
         public int AvailableQuantity { get; set; }
-        public byte Status { get; set; }
+        public bool Status { get; set; }
 
     }
 }

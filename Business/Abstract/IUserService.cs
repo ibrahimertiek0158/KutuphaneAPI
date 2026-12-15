@@ -1,5 +1,6 @@
 ﻿using Core.Entities.Concrete;
 using Core.Utilities.Results;
+using Entities.DTOs;
 using System.Collections.Generic;
 
 namespace Business.Abstract
@@ -8,7 +9,7 @@ namespace Business.Abstract
     {
         List<OperationClaim> GetClaims(User user);
         void Add(User user);
-        User GetByMail(string email);
+
         IDataResult<List<User>> GetAll();
         IDataResult<User> GetById(int id);
         IDataResult<List<OperationClaim>> GetClaimsByUserId(int userId);
@@ -16,5 +17,13 @@ namespace Business.Abstract
         IResult AddUserClaim(UserOperationClaim userOperationClaim);
         IResult DeleteUserClaim(UserOperationClaim userOperationClaim);
         IResult UpdateUserClaims(int userId, List<int> operationClaimIds);
+        IResult AddUser(UserAddDto userAddDto);
+        IResult Update(User user);
+        IResult Delete(UserDeleteDto userDeleteDto);
+
+        User GetByMail(string email);
+        IDataResult<User> GetByEmail(string email);
+        IDataResult<List<User>> GetByName(string name);
+
     }
 }

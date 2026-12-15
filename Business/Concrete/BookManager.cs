@@ -46,11 +46,11 @@ namespace Business.Concrete
             return new SuccessResult(Messages.BookUpdated);
         }
 
-        //public IResult Delete(Book book)
-        //{
-        //    _bookDal.Delete(book);
-        //    return new SuccessResult(Messages.BookDeleted);
-        //}
+        public IResult Delete(Book book)
+        {
+            _bookDal.Delete(book);
+            return new SuccessResult(Messages.BookDeleted);
+        }
         public IResult CheckIfCategoryExists(int categoryId)
         {
             var category = _categoryService.GetById(categoryId);
