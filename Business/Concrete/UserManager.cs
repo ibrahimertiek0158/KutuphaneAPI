@@ -161,7 +161,8 @@ namespace Business.Concrete
             return new SuccessResult("Kullanıcı başarıyla silindi.");
         }
 
-        IDataResult<User> IUserService.GetByEmail(string email)
+
+        public IDataResult<User> GetByEmail(string email)
         {
             var user = _userDal.Get(u => u.Email == email);
             if (user == null)
@@ -173,7 +174,7 @@ namespace Business.Concrete
 
         public IDataResult<List<User>> GetByName(string name)
         {
-            var user = _userDal.GetAll(u => u.FirstName.Contains(name) || u.LastName.Contains(name));
+            var user = _userDal.GetAll(u => (u.FirstName + " " + u.LastName).Contains(name));
             if (user == null)
             {
                 return new ErrorDataResult<List<User>>("Kullanıcı bulunamadı.");
@@ -183,7 +184,7 @@ namespace Business.Concrete
 
         public User GetByMail(string email)
         {
-            throw new NotImplementedException();
+            return _userDal.Get(u => u.Email == email);
         }
 
         public IDataResult<UserForUpdateDto> GetUserForUpdate(UserSearchDto userSearchDto)

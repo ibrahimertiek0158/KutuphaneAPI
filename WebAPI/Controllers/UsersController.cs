@@ -27,16 +27,17 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
-        [HttpPost("update")]
-        public IActionResult Update(User user)
+        [HttpPost("updateuser")]
+        public IActionResult UpdateUser(UserForUpdateDto userForUpdateDto)
         {
-            var result = _userService.Update(user);
+            var result = _userService.UpdateUser(userForUpdateDto);
             if (result.Success)
             {
                 return Ok(result);
             }
             return BadRequest(result);
         }
+        
 
         [HttpPost("delete")]
         public IActionResult Delete(UserDeleteDto userDeleteDto)
@@ -116,7 +117,7 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
-        [HttpPost("deleteclaim")]
+        [HttpPost("deleteuserclaim")]
         public IActionResult DeleteClaim(UserOperationClaim userOperationClaim)
         {
             var result = _userService.DeleteUserClaim(userOperationClaim);
@@ -138,16 +139,6 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
-        [HttpPost("updateuser")]
-        public IActionResult UpdateUser(UserForUpdateDto userForUpdateDto)
-        {
-            var result = _userService.UpdateUser(userForUpdateDto);
-            if (result.Success)
-            {
-                return Ok(result);
-            }
-            return BadRequest(result);
-        }
 
 
         [HttpGet("getbyemail")]
@@ -163,7 +154,7 @@ namespace WebAPI.Controllers
         [HttpGet("getbyname")]
         public IActionResult GetByName(string name)
         {
-            var result = _userService.GetByName(name); //**Bu Method Önemli Eklenecek**
+            var result = _userService.GetByName(name);
             if (result.Success)
             {
                 return Ok(result);
