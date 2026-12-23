@@ -61,9 +61,28 @@ namespace Business.Concrete
         }
 
         [SecuredOperation("admin")]
-
         public IResult AddUserClaim(UserOperationClaim userOperationClaim)
         {
+            var user = _userDal.Get(u => u.Id == userOperationClaim.UserId);
+            if (user == null)
+            {
+                return new ErrorResult("Kullanıcı bulunamadı.");
+            }
+
+            var claim = _operationClaimDal.Get(c => c.Id == userOperationClaim.OperationClaimId);
+            if (claim == null)
+            {
+                return new ErrorResult("Geçersiz rol (OperationClaimId) bilgisi.");
+            }
+
+            var exists = _userOperationClaimDal.Get(u =>
+                u.UserId == userOperationClaim.UserId &&
+                u.OperationClaimId == userOperationClaim.OperationClaimId);
+            if (exists != null)
+            {
+                return new ErrorResult("Bu rol kullanıcıda zaten tanımlı.");
+            }
+
             _userOperationClaimDal.Add(userOperationClaim);
             return new SuccessResult("Rol başarıyla atandı.");
         }
