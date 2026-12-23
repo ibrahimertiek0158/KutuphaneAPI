@@ -9,6 +9,6 @@ namespace Entities.DTOs
     {
         public int UserId { get; set; }
 
-        public List<int> OperationClaimIds { get; set; }
+        public List<int> OperationClaimId { get; set; }
     }
 }

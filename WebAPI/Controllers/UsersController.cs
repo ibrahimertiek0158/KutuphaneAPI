@@ -27,7 +27,7 @@ namespace WebAPI.Controllers
             return BadRequest(result);
         }
 
-        [HttpPost("updateuser")]
+        [HttpPost("update")]
         public IActionResult UpdateUser(UserForUpdateDto userForUpdateDto)
         {
             var result = _userService.UpdateUser(userForUpdateDto);
@@ -131,7 +131,7 @@ namespace WebAPI.Controllers
         [HttpPost("updateuserclaims")]
         public IActionResult UpdateUserClaims(UserRoles userRolesDto)
         {
-            var result = _userService.UpdateUserClaims(userRolesDto.UserId, userRolesDto.OperationClaimIds);
+            var result = _userService.UpdateUserClaims(userRolesDto.UserId, userRolesDto.OperationClaimId);
             if (result.Success)
             {
                 return Ok(result);
